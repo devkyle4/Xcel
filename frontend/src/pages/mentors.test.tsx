@@ -20,7 +20,7 @@ const mentors: MentorSummary[] = [
     fullName: 'Evans Kwasi',
     headline: null,
     photoUrl: null,
-    topics: ['choosing_programme'],
+    topics: ['scholarship_guidance'],
     fields: [],
   },
   {
@@ -28,7 +28,7 @@ const mentors: MentorSummary[] = [
     fullName: 'Aaron Alan Cobbinah',
     headline: null,
     photoUrl: null,
-    topics: ['scholarship_guidance'],
+    topics: ['choosing_programme'],
     fields: [],
   },
 ];

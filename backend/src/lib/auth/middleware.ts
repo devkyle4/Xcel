@@ -25,7 +25,7 @@ export function clearSessionCookie(c: Context) {
   deleteCookie(c, COOKIE_NAME, { prefix: 'host', secure: true, path: '/' });
 }
 
-export function getSessionToken(c: Context): string | undefined {
+function getSessionToken(c: Context): string | undefined {
   return getCookie(c, COOKIE_NAME, 'host');
 }
 

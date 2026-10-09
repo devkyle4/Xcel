@@ -1,11 +1,5 @@
 import { z } from 'zod';
-import {
-  DEGREE_TYPES,
-  GHANA_REGIONS,
-  INSTITUTION_TYPES,
-  isValidAcademicYear,
-  STUDY_LEVELS,
-} from '../domain';
+import { GHANA_REGIONS, INSTITUTION_TYPES, isValidAcademicYear, STUDY_LEVELS } from '../domain';
 import { SCHOLARSHIP_AVAILABILITIES } from './scholarships';
 
 /** Optional free-text parameter: trimmed, and treated as absent when empty. */
@@ -32,16 +26,6 @@ export const universityQuerySchema = paginationQuerySchema.extend({
   type: z.enum(INSTITUTION_TYPES).optional(),
 });
 export type UniversityQuery = z.input<typeof universityQuerySchema>;
-
-export const programmeQuerySchema = paginationQuerySchema.extend({
-  q: text(),
-  /** University slug. */
-  university: text(),
-  field: text(),
-  degreeType: z.enum(DEGREE_TYPES).optional(),
-  region: z.enum(GHANA_REGIONS).optional(),
-});
-export type ProgrammeQuery = z.input<typeof programmeQuerySchema>;
 
 export const programmeDetailQuerySchema = z.object({
   /** Admission year to show; defaults to the latest published year. */

@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { programmeQuerySchema, scholarshipQuerySchema } from './queries';
+import { universityQuerySchema, scholarshipQuerySchema } from './queries';
 
 describe('query schemas', () => {
   it('applies pagination defaults and coerces numbers', () => {
-    expect(programmeQuerySchema.parse({ page: '2' })).toMatchObject({ page: 2, pageSize: 20 });
+    expect(universityQuerySchema.parse({ page: '2' })).toMatchObject({ page: 2, pageSize: 20 });
   });
 
   it('caps page size', () => {
-    expect(programmeQuerySchema.safeParse({ pageSize: '500' }).success).toBe(false);
+    expect(universityQuerySchema.safeParse({ pageSize: '500' }).success).toBe(false);
   });
 
   it('treats blank search text as absent', () => {
-    expect(programmeQuerySchema.parse({ q: '   ' }).q).toBeUndefined();
+    expect(universityQuerySchema.parse({ q: '   ' }).q).toBeUndefined();
   });
 
   it('parses a comma-separated availability list', () => {
@@ -23,6 +23,6 @@ describe('query schemas', () => {
   });
 
   it('rejects unknown enum values', () => {
-    expect(programmeQuerySchema.safeParse({ region: 'mars' }).success).toBe(false);
+    expect(universityQuerySchema.safeParse({ region: 'mars' }).success).toBe(false);
   });
 });

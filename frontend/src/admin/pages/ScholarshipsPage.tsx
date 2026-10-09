@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '../../components/ui/Button';
 import { formatDate } from '../../lib/format';
 import { useUrlFilters } from '../../lib/url-state';
 import { requestErrors, useAdminList, useAdminMutation } from '../api';
+import { ClickableRow } from '../components/ClickableRow';
 import { AdminPage } from '../components/AdminPage';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { FormError } from '../components/fields';
@@ -94,7 +95,7 @@ export function ScholarshipsPage() {
               </thead>
               <tbody className="divide-y divide-blue-100">
                 {list.data.items.map((s) => (
-                  <tr key={s.id}>
+                  <ClickableRow key={s.id} to={`/admin/scholarships/${s.id}`}>
                     <td className="px-4 py-2">
                       <Link to={`/admin/scholarships/${s.id}`} className="font-semibold">
                         {s.name}
@@ -111,7 +112,7 @@ export function ScholarshipsPage() {
                     <td className="px-4 py-2">
                       <ScholarshipStatusBadge status={s.status} />
                     </td>
-                  </tr>
+                  </ClickableRow>
                 ))}
               </tbody>
             </table>

@@ -23,7 +23,7 @@ import type { AdminEnv } from '../../lib/auth/middleware';
 import { countOf, paginate, parseJson, parseQuery, ValidationError } from '../../lib/http';
 import { getSettings } from '../../lib/settings';
 
-export async function entityExists(db: Executor, type: VerifiableEntityType, id: string) {
+async function entityExists(db: Executor, type: VerifiableEntityType, id: string) {
   const rows =
     type === 'university'
       ? await db.select({ id: universities.id }).from(universities).where(eq(universities.id, id))

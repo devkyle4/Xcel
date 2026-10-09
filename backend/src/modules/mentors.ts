@@ -25,7 +25,7 @@ import type { Mailer } from '../lib/mailer';
 import { clientIp, hitRateLimit, type RateLimit, rateLimitKey } from '../lib/rate-limit';
 import { escapeLike } from '../lib/search';
 
-export const MENTOR_REQUEST_LIMIT_PER_IP: RateLimit = { limit: 5, windowSeconds: 60 * 60 };
+const MENTOR_REQUEST_LIMIT_PER_IP: RateLimit = { limit: 5, windowSeconds: 60 * 60 };
 
 /** Public columns only: the contact email is never selected for public responses. */
 const publicColumns = {

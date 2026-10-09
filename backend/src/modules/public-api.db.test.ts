@@ -4,7 +4,6 @@ import {
   ghanaToday,
   type Paginated,
   type ProgrammeDetail,
-  type ProgrammeSummary,
   type ScholarshipDetail,
   type ScholarshipSummary,
   type UniversityDetail,
@@ -312,57 +311,20 @@ describe('GET /api/universities', () => {
   });
 });
 
-describe('GET /api/programmes', () => {
-  it('lists only programmes that are published at published universities', async () => {
-    const { body, res } = await get<Paginated<ProgrammeSummary>>('/api/programmes');
-    expect(body.items.map((p) => p.name)).toEqual(['BSc Computer Engineering', 'BA Economics']);
-    expect(res.headers.get('cache-control')).toContain('s-maxage=60');
-  });
-
-  it('shows the latest published admission year, or null if none is published', async () => {
-    const { body } = await get<Paginated<ProgrammeSummary>>('/api/programmes');
-    expect(body.items.map((p) => [p.name, p.academicYear, p.university.slug])).toEqual([
-      ['BSc Computer Engineering', '2026/2027', 'knust'],
-      ['BA Economics', null, 'university-of-ghana'],
+describe('programmes on university pages', () => {
+  it('lists only published programmes, with the latest published admission year or null', async () => {
+    const knust = await get<UniversityDetail>('/api/universities/knust');
+    expect(knust.body.programmes.map((p) => [p.name, p.academicYear])).toEqual([
+      ['BSc Computer Engineering', '2026/2027'],
     ]);
-  });
-
-  it.each([
-    ['university=knust', ['BSc Computer Engineering']],
-    ['field=engineering', ['BSc Computer Engineering']],
-    ['region=greater_accra', ['BA Economics']],
-    ['degreeType=diploma', []],
-    ['q=enginering', ['BSc Computer Engineering']],
-    ['q=economic&university=knust', []],
-  ])('filters with %s', async (query, expected) => {
-    const { body } = await get<Paginated<ProgrammeSummary>>(`/api/programmes?${query}`);
-    expect(body.items.map((p) => p.name)).toEqual(expected);
-    expect(body.total).toBe(expected.length);
-  });
-
-  it('rejects invalid query parameters with details', async () => {
-    const { res, body } = await get<{ error: string; issues: { path: string }[] }>(
-      '/api/programmes?pageSize=500&region=mars',
-    );
-    expect(res.status).toBe(400);
-    expect(body.issues.map((i) => i.path).sort()).toEqual(['pageSize', 'region']);
+    const ug = await get<UniversityDetail>('/api/universities/university-of-ghana');
+    expect(ug.body.programmes.map((p) => [p.name, p.academicYear])).toEqual([
+      ['BA Economics', null],
+    ]);
   });
 });
 
 describe('filter options', () => {
-  it('lists fields and universities used by public programmes only', async () => {
-    const { body } = await get<{ fields: string[]; universities: { slug: string }[] }>(
-      '/api/programmes/filters',
-    );
-    expect(body).toEqual({
-      fields: ['Engineering', 'Social Sciences'],
-      universities: [
-        { slug: 'knust', name: 'Kwame Nkrumah University of Science and Technology' },
-        { slug: 'university-of-ghana', name: 'University of Ghana' },
-      ],
-    });
-  });
-
   it('lists scholarship fields, categories and locations, excluding drafts', async () => {
     const { body } = await get('/api/scholarships/filters');
     expect(body).toEqual({

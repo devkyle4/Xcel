@@ -7,6 +7,7 @@ import { ButtonLink } from '../../components/ui/Button';
 import { DEGREE_LABELS } from '../../lib/format';
 import { useUrlFilters } from '../../lib/url-state';
 import { useAdminGet, useAdminList } from '../api';
+import { ClickableRow } from '../components/ClickableRow';
 import { AdminPage } from '../components/AdminPage';
 import { ListControls } from '../components/ListControls';
 import { PublishStatusBadge } from '../components/PublishStatusBadge';
@@ -95,7 +96,7 @@ export function ProgrammesPage() {
               </thead>
               <tbody className="divide-y divide-blue-100">
                 {list.data.items.map((p) => (
-                  <tr key={p.id}>
+                  <ClickableRow key={p.id} to={`/admin/programmes/${p.id}`}>
                     <td className="px-4 py-2">
                       <Link to={`/admin/programmes/${p.id}`} className="font-semibold">
                         {p.name}
@@ -107,7 +108,7 @@ export function ProgrammesPage() {
                     <td className="px-4 py-2">
                       <PublishStatusBadge status={p.status} />
                     </td>
-                  </tr>
+                  </ClickableRow>
                 ))}
               </tbody>
             </table>

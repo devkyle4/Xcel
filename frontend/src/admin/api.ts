@@ -11,7 +11,7 @@ import { apiGet, ApiRequestError, apiSend } from '../lib/api';
 type Params = Record<string, string | number | undefined>;
 
 /** Every admin query key starts with "admin", so signing out can drop them all. */
-export const adminKey = (path: string, params?: Params): QueryKey =>
+const adminKey = (path: string, params?: Params): QueryKey =>
   params ? ['admin', path, params] : ['admin', path];
 
 export const ME_KEY = adminKey('/admin/auth/me');
@@ -64,12 +64,17 @@ export function useAdminMutation<TBody, TResult = unknown>(
      * record (which would otherwise refetch, fail and unmount first).
      */
     onSuccessFirst?: (result: TResult) => void;
+    /** Admin path of a record this deletes; its cached data is dropped, not refetched. */
+    removes?: string;
   } = {},
 ) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (body: TBody) => apiSend<TResult>(method, path, body),
     onSuccess: async (result) => {
+      if (options.removes) {
+        queryClient.removeQueries({ queryKey: adminKey(options.removes), exact: false });
+      }
       options.onSuccessFirst?.(result);
       await queryClient.invalidateQueries({
         predicate: (q) => q.queryKey[0] === 'admin' && q.queryKey[1] !== ME_KEY[1],

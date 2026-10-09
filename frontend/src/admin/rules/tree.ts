@@ -19,7 +19,7 @@ export type EditorGroup = Omit<RequirementGroupInput, 'children'> & {
 export type EditorNode = EditorRule | EditorGroup;
 
 let counter = 0;
-export const newId = () => `new-${++counter}`;
+const newId = () => `new-${++counter}`;
 
 export function fromSaved(node: RequirementGroupNode): EditorGroup;
 export function fromSaved(node: RequirementNode): EditorNode;

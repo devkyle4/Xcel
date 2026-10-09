@@ -7,7 +7,7 @@ import { NotFoundError, parseJson } from '../lib/http';
 import { clientIp, hitRateLimit, type RateLimit, rateLimitKey } from '../lib/rate-limit';
 import { programmeIsPublic } from './programmes';
 
-export const REPORT_LIMIT_PER_IP: RateLimit = { limit: 5, windowSeconds: 60 * 60 };
+const REPORT_LIMIT_PER_IP: RateLimit = { limit: 5, windowSeconds: 60 * 60 };
 
 /** Resolves the public record being reported to its id, or throws 404. */
 async function resolveEntity(db: Db, input: ReturnType<typeof reportCreateSchema.parse>) {

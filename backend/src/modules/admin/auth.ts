@@ -11,7 +11,7 @@ import { parseJson } from '../../lib/http';
 import { clientIp, hitRateLimit, type RateLimit, rateLimitKey } from '../../lib/rate-limit';
 
 export const LOGIN_LIMIT_PER_EMAIL: RateLimit = { limit: 5, windowSeconds: 15 * 60 };
-export const LOGIN_LIMIT_PER_IP: RateLimit = { limit: 20, windowSeconds: 15 * 60 };
+const LOGIN_LIMIT_PER_IP: RateLimit = { limit: 20, windowSeconds: 15 * 60 };
 
 const INVALID_CREDENTIALS = 'Invalid email or password';
 

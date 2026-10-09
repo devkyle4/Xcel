@@ -27,7 +27,7 @@ export function redact(value: unknown): unknown {
 }
 
 /** Records an audit entry. Call inside the transaction that makes the change. */
-export async function recordAudit(tx: Executor, entry: AuditEntry) {
+async function recordAudit(tx: Executor, entry: AuditEntry) {
   await tx.insert(auditLogs).values({
     actorUserId: entry.actorUserId,
     action: entry.action,

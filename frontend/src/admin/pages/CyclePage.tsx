@@ -75,6 +75,7 @@ function CycleView({
     `/admin/cycles/${c.id}/new-version`,
   );
   const remove = useAdminMutation('DELETE', `/admin/cycles/${c.id}`, {
+    removes: `/admin/cycles/${c.id}`,
     onSuccessFirst: () =>
       void navigate(`/admin/programmes/${c.programmeId}`, { replace: true, state: SAVED }),
   });

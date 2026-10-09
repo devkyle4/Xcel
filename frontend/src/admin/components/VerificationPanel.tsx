@@ -58,7 +58,7 @@ export function VerificationPanel({
   );
 }
 
-export function VerificationList({ records }: { records: AdminVerificationRecord[] }) {
+function VerificationList({ records }: { records: AdminVerificationRecord[] }) {
   return (
     <ul className="divide-y divide-blue-100">
       {records.map((r) => (

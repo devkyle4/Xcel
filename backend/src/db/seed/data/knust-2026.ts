@@ -38,8 +38,8 @@ import {
  * curriculum's technical subjects) are left out of the alternatives.
  */
 
-export const KNUST_GUIDE_URL = 'https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf';
-export const KNUST_CHECKED_ON = '2026-10-08';
+const KNUST_GUIDE_URL = 'https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf';
+const KNUST_CHECKED_ON = '2026-10-08';
 
 // ---------- Elective requirements shared by several programmes ----------
 

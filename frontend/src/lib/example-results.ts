@@ -13,7 +13,7 @@ import { evaluateBundle, usableResults } from './eligibility';
  * Sample WASSCE results for the homepage preview. They are only an example
  * input: what they qualify for is worked out from the published requirements.
  */
-export const EXAMPLE_RESULTS: StudentResults = {
+const EXAMPLE_RESULTS: StudentResults = {
   CORE_MATHS: 'B2',
   ENGLISH: 'B3',
   INTEGRATED_SCIENCE: 'A1',

@@ -15,6 +15,25 @@
     @apply text-blue-700;
   }
 
+  /* Everything clickable shows the pointing hand (Tailwind v4 resets buttons to the arrow). */
+  a[href],
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  select:not(:disabled),
+  label:has(> input[type='checkbox']:not(:disabled)),
+  label:has(> input[type='radio']:not(:disabled)),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
   :focus-visible {
     @apply outline-3 outline-offset-2 outline-blue-700;
   }

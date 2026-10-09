@@ -83,7 +83,7 @@ export const cutoffAggregate = (
 });
 
 /** Subject codes a set of requirements names (ignoring core subjects), or null if it accepts any elective. */
-export function electivePool(nodes: Node[], exclude: readonly string[] = []): string[] | null {
+function electivePool(nodes: Node[], exclude: readonly string[] = []): string[] | null {
   const codes = new Set<string>();
   let anyElective = false;
   const visit = (node: Node) => {

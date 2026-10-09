@@ -5,16 +5,22 @@ import { Link } from 'react-router';
 import { LoadError, Loading } from '../../components/LoadState';
 import { useAdminGet } from '../api';
 import { AdminPage, Panel } from '../components/AdminPage';
-import { PUBLISH_STATUS_LABELS } from '../labels';
+import { MENTOR_STATUS_LABELS, PUBLISH_STATUS_LABELS, SCHOLARSHIP_STATUS_LABELS } from '../labels';
+import { verifiablePath } from '../links';
 
 function StatusCounts({
   title,
   counts,
   to,
+  filterable = true,
+  hint,
 }: {
   title: string;
   counts: Partial<Record<PublishStatus, number>>;
   to?: string;
+  /** Whether `to` accepts ?status= for these counts. */
+  filterable?: boolean;
+  hint?: string;
 }) {
   const total = Object.values(counts).reduce((sum, n) => sum + (n ?? 0), 0);
   return (
@@ -25,7 +31,7 @@ function StatusCounts({
         {PUBLISH_STATUSES.filter((s) => counts[s]).map((s) => (
           <div key={s} className="flex justify-between gap-2">
             <dt>
-              {to ? (
+              {to && filterable ? (
                 <Link to={`${to}?status=${s}`}>{PUBLISH_STATUS_LABELS[s]}</Link>
               ) : (
                 PUBLISH_STATUS_LABELS[s]
@@ -35,6 +41,7 @@ function StatusCounts({
           </div>
         ))}
       </dl>
+      {hint && <p className="mt-2 text-xs">{hint}</p>}
     </div>
   );
 }
@@ -100,7 +107,13 @@ export function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatusCounts title="Universities" counts={d.universities} to="/admin/universities" />
         <StatusCounts title="Programmes" counts={d.programmes} to="/admin/programmes" />
-        <StatusCounts title="Admission cycles" counts={d.admissionCycles} />
+        <StatusCounts
+          title="Admission cycles"
+          counts={d.admissionCycles}
+          to="/admin/programmes"
+          filterable={false}
+          hint="Managed from each programme’s page."
+        />
         <div className="rounded-lg border border-blue-100 bg-white p-4">
           <h2 className="text-lg font-bold">
             <Link to="/admin/scholarships">Scholarships</Link>
@@ -108,7 +121,9 @@ export function DashboardPage() {
           <dl className="mt-2 space-y-0.5 text-sm">
             {(['published', 'draft', 'expired', 'archived'] as const).map((s) => (
               <div key={s} className="flex justify-between gap-2">
-                <dt className="capitalize">{s}</dt>
+                <dt>
+                  <Link to={`/admin/scholarships?status=${s}`}>{SCHOLARSHIP_STATUS_LABELS[s]}</Link>
+                </dt>
                 <dd className="font-semibold">{d.scholarships[s] ?? 0}</dd>
               </div>
             ))}
@@ -121,7 +136,9 @@ export function DashboardPage() {
           <dl className="mt-2 space-y-0.5 text-sm">
             {(['active', 'inactive', 'archived'] as const).map((s) => (
               <div key={s} className="flex justify-between gap-2">
-                <dt className="capitalize">{s}</dt>
+                <dt>
+                  <Link to={`/admin/mentors?status=${s}`}>{MENTOR_STATUS_LABELS[s]}</Link>
+                </dt>
                 <dd className="font-semibold">{d.mentors[s]}</dd>
               </div>
             ))}
@@ -140,7 +157,7 @@ export function DashboardPage() {
           <ul className="divide-y divide-blue-100">
             {stale.data.items.slice(0, 5).map((item) => (
               <li key={`${item.entityType}-${item.entityId}`} className="py-2">
-                {item.label}
+                <Link to={verifiablePath(item.entityType, item.ownerId)}>{item.label}</Link>
                 <span className="block text-sm">
                   {item.lastVerifiedAt
                     ? `Last verified ${new Date(item.lastVerifiedAt).toLocaleDateString('en-GB')}`

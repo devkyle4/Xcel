@@ -14,7 +14,7 @@ const componentSchema = z
     message: 'Use either subjectCodes or category, not both',
   });
 
-export const AGGREGATE_BASES = ['requirement', 'cutoff'] as const;
+const AGGREGATE_BASES = ['requirement', 'cutoff'] as const;
 
 /**
  * An aggregate (sum of grade points) at or below a maximum. The aggregate is

@@ -45,12 +45,11 @@ describe('university imports', () => {
   });
 
   it('shows the cut-off, source and campus on a programme page', async () => {
-    const list = (await (
-      await app.request('/api/programmes?university=university-of-ghana&q=Computer%20Science')
-    ).json()) as {
-      items: { id: string; name: string }[];
+    // Students reach programmes from the university page.
+    const list = (await (await app.request('/api/universities/university-of-ghana')).json()) as {
+      programmes: { id: string; name: string }[];
     };
-    const cs = list.items.find((p) => p.name === 'BSc. Computer Science')!;
+    const cs = list.programmes.find((p) => p.name === 'BSc. Computer Science')!;
     const detail = (await (
       await app.request(`/api/programmes/${cs.id}`)
     ).json()) as ProgrammeDetail;

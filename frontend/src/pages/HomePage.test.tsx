@@ -60,7 +60,7 @@ describe('HomePage', () => {
     expect(
       screen.getByRole('link', { name: 'Request a session with Evans Kwasi' }),
     ).toHaveAttribute('href', '/mentors/evans-kwasi');
-    expect(screen.getByRole('link', { name: 'See all 1 mentor' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'See all mentors' })).toHaveAttribute(
       'href',
       '/mentors',
     );

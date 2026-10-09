@@ -34,9 +34,9 @@ import {
  * Distance-education programmes are not included.
  */
 
-export const UG_CUTOFF_URL = 'https://admissions.ug.edu.gh/undergraduate/cut-off';
-export const UG_REQUIREMENTS_URL = 'https://admissions.ug.edu.gh/undergraduate/entry-requirements';
-export const UG_CHECKED_ON = '2026-10-08';
+const UG_CUTOFF_URL = 'https://admissions.ug.edu.gh/undergraduate/cut-off';
+const UG_REQUIREMENTS_URL = 'https://admissions.ug.edu.gh/undergraduate/entry-requirements';
+const UG_CHECKED_ON = '2026-10-08';
 
 const CBAS = 'College of Basic and Applied Sciences';
 const HEALTH = 'College of Health Sciences';
@@ -849,8 +849,6 @@ const PROGRAMMES: UgProgramme[] = [
     },
   ),
 ];
-
-export const UG_PROGRAMMES = PROGRAMMES;
 
 const UG_NOTE = `Checked against the University of Ghana's official admissions website (cut-off points for 2026/2027 and entry requirements) on ${UG_CHECKED_ON}.`;
 

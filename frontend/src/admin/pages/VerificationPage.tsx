@@ -18,6 +18,7 @@ import { AdminPage, Panel } from '../components/AdminPage';
 import { PUBLISH_STATUS_LABELS } from '../labels';
 import { VerificationForm } from '../components/VerificationPanel';
 import { VERIFICATION_STATUS_LABELS } from '../labels';
+import { verifiablePath } from '../links';
 
 const ENTITY_LABELS: Record<VerifiableEntityType, string> = {
   university: 'University',
@@ -32,11 +33,7 @@ const statusLabel = (status: StaleRecord['status']) =>
 
 /** Links to the admin page where the record is edited. */
 function entityLink(type: VerifiableEntityType, ownerId: string, label: string) {
-  if (type === 'university') return <Link to={`/admin/universities/${ownerId}`}>{label}</Link>;
-  if (type === 'programme_admission_cycle') {
-    return <Link to={`/admin/programmes/${ownerId}`}>{label}</Link>;
-  }
-  return <Link to={`/admin/scholarships/${ownerId}`}>{label}</Link>;
+  return <Link to={verifiablePath(type, ownerId)}>{label}</Link>;
 }
 
 export function VerificationPage() {

@@ -7,6 +7,7 @@ import { ButtonLink } from '../../components/ui/Button';
 import { INSTITUTION_LABELS, REGION_LABELS } from '../../lib/format';
 import { useUrlFilters } from '../../lib/url-state';
 import { useAdminList } from '../api';
+import { ClickableRow } from '../components/ClickableRow';
 import { AdminPage } from '../components/AdminPage';
 import { ListControls } from '../components/ListControls';
 import { PublishStatusBadge } from '../components/PublishStatusBadge';
@@ -79,7 +80,7 @@ function Results({
           </thead>
           <tbody className="divide-y divide-blue-100">
             {items.map((u) => (
-              <tr key={u.id}>
+              <ClickableRow key={u.id} to={`/admin/universities/${u.id}`}>
                 <td className="px-4 py-2">
                   <Link to={`/admin/universities/${u.id}`} className="font-semibold">
                     {u.name}
@@ -91,7 +92,7 @@ function Results({
                 <td className="px-4 py-2">
                   <PublishStatusBadge status={u.status as PublishStatus} />
                 </td>
-              </tr>
+              </ClickableRow>
             ))}
           </tbody>
         </table>

@@ -1,10 +1,12 @@
 import type { AuditLogEntry } from '@xcel/shared';
+import { Link } from 'react-router';
 import { Pagination } from '../../components/browse/Pagination';
 import { LoadError, Loading } from '../../components/LoadState';
 import { useUrlFilters } from '../../lib/url-state';
 import { useAdminList } from '../api';
 import { AdminPage } from '../components/AdminPage';
 import { inputClasses } from '../components/fields';
+import { auditEntityPath } from '../links';
 
 const ENTITY_TYPES: Record<string, string> = {
   university: 'Universities',
@@ -84,6 +86,14 @@ export function AuditLogPage() {
                 <p className="flex flex-wrap justify-between gap-2">
                   <span>
                     <span className="font-mono text-sm font-semibold">{entry.action}</span>
+                    {auditEntityPath(entry.entityType, entry.entityId) && (
+                      <Link
+                        to={auditEntityPath(entry.entityType, entry.entityId)!}
+                        className="ml-2 text-sm"
+                      >
+                        Open record
+                      </Link>
+                    )}
                     {entry.entityId && (
                       <button
                         type="button"

@@ -94,9 +94,7 @@ export function HomePage() {
       {scholarships.data && scholarships.data.items.length > 0 && (
         <FeaturedScholarships items={scholarships.data.items} total={scholarships.data.total} />
       )}
-      {mentors.data && mentors.data.items.length > 0 && (
-        <Mentors items={mentors.data.items} total={mentors.data.total} />
-      )}
+      {mentors.data && mentors.data.items.length > 0 && <Mentors items={mentors.data.items} />}
       <HowItWorks />
       <Trust />
     </>
@@ -505,7 +503,7 @@ function FeaturedScholarships({ items, total }: { items: ScholarshipSummary[]; t
 
 // ---------- Mentors ----------
 
-function Mentors({ items, total }: { items: MentorSummary[]; total: number }) {
+function Mentors({ items }: { items: MentorSummary[] }) {
   return (
     <section aria-labelledby="mentors-heading" className="bg-off-white py-14 md:py-20">
       <div className={`${container} flex flex-col gap-10`}>
@@ -522,9 +520,7 @@ function Mentors({ items, total }: { items: MentorSummary[]; total: number }) {
               scholarships.
             </p>
           </div>
-          <ArrowLink to="/mentors">
-            See all {total} {total === 1 ? 'mentor' : 'mentors'}
-          </ArrowLink>
+          <ArrowLink to="/mentors">See all mentors</ArrowLink>
         </div>
         <ul className="grid gap-6 md:grid-cols-3">
           {items.map((m) => (

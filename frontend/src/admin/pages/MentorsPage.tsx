@@ -1,6 +1,5 @@
 import {
   type AdminMentor,
-  MENTOR_STATUSES,
   type MentorStatus,
   MENTORING_TOPICS,
   mentorCreateSchema,
@@ -15,28 +14,27 @@ import { LoadError, Loading } from '../../components/LoadState';
 import { Button, ButtonLink } from '../../components/ui/Button';
 import { NotFoundPage } from '../../pages/NotFoundPage';
 import { requestErrors, useAdminGet, useAdminMutation } from '../api';
+import { ClickableRow } from '../components/ClickableRow';
 import { AdminPage, Panel } from '../components/AdminPage';
-import {
-  ErrorSummary,
-  FormError,
-  inputClasses,
-  TextAreaField,
-  TextField,
-} from '../components/fields';
+import { ErrorSummary, FormError, TextAreaField, TextField } from '../components/fields';
+import { ListControls } from '../components/ListControls';
 import { MentorStatusBadge } from '../components/StatusBadges';
 import { UnsavedChangesGuard } from '../components/UnsavedChangesGuard';
 import { WorkflowActions } from '../components/WorkflowActions';
 import { changedFields, listText, orNull, parseList, SAVED, str, validate } from '../forms';
 import { MENTOR_STATUS_LABELS } from '../labels';
 import { ApiRequestError } from '../../lib/api';
+import { useUrlFilters } from '../../lib/url-state';
 
 const BACK = { to: '/admin/mentors', label: 'Mentors' };
 
 /** Mentors the administrator added directly (no verification step). */
 export function MentorsPage() {
   const mentors = useAdminGet<AdminMentor[]>('/admin/mentors');
-  const [status, setStatus] = useState<MentorStatus | ''>('');
-  const [q, setQ] = useState('');
+  // Kept in the address, so the dashboard can link to e.g. active mentors.
+  const filters = useUrlFilters(['q', 'status'] as const);
+  const status = filters.values.status as MentorStatus | '';
+  const q = filters.values.q;
   const shown = (mentors.data ?? []).filter(
     (m) =>
       (!status || m.status === status) &&
@@ -53,38 +51,14 @@ export function MentorsPage() {
         </ButtonLink>
       }
     >
-      <div className="flex flex-wrap items-end gap-4 rounded-lg border border-blue-100 bg-white p-4">
-        <div className="min-w-60 flex-1">
-          <label htmlFor="mentor-search" className="mb-1 block font-semibold">
-            Search mentors
-          </label>
-          <input
-            id="mentor-search"
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            className={inputClasses}
-          />
-        </div>
-        <div>
-          <label htmlFor="mentor-status" className="mb-1 block font-semibold">
-            Status
-          </label>
-          <select
-            id="mentor-status"
-            value={status}
-            onChange={(e) => setStatus(e.target.value as MentorStatus | '')}
-            className={inputClasses}
-          >
-            <option value="">All statuses</option>
-            {MENTOR_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {MENTOR_STATUS_LABELS[s]}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+      <ListControls
+        label="Search mentors"
+        q={q}
+        onSearch={(v) => filters.set('q', v)}
+        status={status}
+        onStatus={(v) => filters.set('status', v)}
+        statuses={MENTOR_STATUS_LABELS}
+      />
       {mentors.isPending ? (
         <Loading />
       ) : mentors.error ? (
@@ -112,7 +86,7 @@ export function MentorsPage() {
             </thead>
             <tbody className="divide-y divide-blue-100">
               {shown.map((m) => (
-                <tr key={m.id}>
+                <ClickableRow key={m.id} to={`/admin/mentors/${m.id}`}>
                   <td className="px-4 py-2">
                     <Link to={`/admin/mentors/${m.id}`} className="font-semibold">
                       {m.fullName}
@@ -124,7 +98,7 @@ export function MentorsPage() {
                   <td className="px-4 py-2">
                     <MentorStatusBadge status={m.status} />
                   </td>
-                </tr>
+                </ClickableRow>
               ))}
             </tbody>
           </table>
