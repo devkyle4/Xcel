@@ -102,7 +102,7 @@ describe('HomePage', () => {
     mockApi({});
     renderRoute('/');
     expect(document.title).toBe(
-      'Xcel – Find university programmes and scholarships that match your WASSCE results.',
+      'Bizame – Find university programmes and scholarships that match your WASSCE results.',
     );
   });
 });

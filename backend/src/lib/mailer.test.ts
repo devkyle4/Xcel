@@ -15,13 +15,13 @@ describe('resendMailer', () => {
   it('posts the email to Resend with the student as reply-to', async () => {
     const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
-    await resendMailer('re_key', 'Xcel <mentors@xcel.example>').send(email);
+    await resendMailer('re_key', 'Bizame <mentors@bizame.example>').send(email);
 
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://api.resend.com/emails');
     expect(init.headers).toMatchObject({ Authorization: 'Bearer re_key' });
     expect(JSON.parse(String(init.body))).toEqual({
-      from: 'Xcel <mentors@xcel.example>',
+      from: 'Bizame <mentors@bizame.example>',
       to: ['mentor@example.com'],
       subject: 'Hi',
       text: 'Body',

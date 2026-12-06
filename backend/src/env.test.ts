@@ -9,7 +9,7 @@ const base: Env = {
 const configured = {
   TURNSTILE_SECRET_KEY: 'turnstile-secret',
   RESEND_API_KEY: 're_key',
-  MAIL_FROM: 'Xcel <mentoring@example.com>',
+  MAIL_FROM: 'Bizame <mentoring@example.com>',
 };
 
 describe('mentorRequestsAvailable', () => {

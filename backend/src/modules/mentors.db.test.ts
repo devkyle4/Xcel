@@ -151,7 +151,7 @@ describe('session requests', () => {
         replyTo: 'kofi@example.com',
       },
     ]);
-    expect(outbox.outbox[0]!.text).toContain('Sent via Xcel');
+    expect(outbox.outbox[0]!.text).toContain('Sent via Bizame');
   });
 
   it('stores only a monthly count, never the request', async () => {

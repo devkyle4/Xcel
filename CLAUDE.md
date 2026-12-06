@@ -121,7 +121,7 @@ Name:   [name]
 Phone:  [phone]
 Email:  [email or "Not provided"]
 Topic:  [topic]
-Sent via Xcel
+Sent via Bizame
 ```
 
 - Reply-to = student email when provided.
@@ -271,9 +271,9 @@ destructive action.
 - Email provider (OI-03): Resend, called from the backend. Without an API key
   (local development) emails go to an in-memory outbox and are never logged.
 - CAPTCHA: Cloudflare Turnstile, verified server-side.
-- Mentor email footer: "Sent via Xcel" (replaces "Sent via the SHS Discovery Platform").
+- Mentor email footer: "Sent via Bizame" (replaces "Sent via the SHS Discovery Platform").
 - Mentor response time (OI-05): not shown to students.
-- Platform name: Xcel.
+- Platform name: Bizame (renamed from Xcel on 2026-12-06). Production domain: bizame.me.
 
 ## Open questions (ask before implementing)
 

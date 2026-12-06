@@ -11,7 +11,7 @@ describe('accessible names', () => {
     renderRoute('/scholarships');
     expect(await screen.findByRole('button', { name: 'Next page' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Previous page' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Xcel – home' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Bizame – home' })).toBeInTheDocument();
   });
 
   it('names elective rows and their controls fully', async () => {

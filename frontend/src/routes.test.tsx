@@ -7,7 +7,7 @@ describe('routes', () => {
     ['/scholarships', 'Scholarships'],
     ['/mentors', 'Find a Mentor'],
     ['/check-eligibility', 'Check your eligibility'],
-    ['/about', 'About Xcel'],
+    ['/about', 'About Bizame'],
     ['/disclaimer', 'Disclaimer'],
     ['/contact', 'Contact'],
     ['/no-such-page', 'Page not found'],

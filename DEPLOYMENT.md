@@ -1,6 +1,6 @@
-# Deploying Xcel to Vercel and Neon
+# Deploying Bizame to Vercel and Neon
 
-Xcel deploys as one Vercel project:
+Bizame deploys as one Vercel project:
 
 - the React frontend is served as static files;
 - the whole backend (`backend/src/vercel.ts`) is bundled into one Node serverless
@@ -84,7 +84,7 @@ Note the **site key** (public) and the **secret key**.
 
 **Resend:** add and verify your sending domain (DNS records), then create an API
 key with "Sending access". The sender address must be on the verified domain,
-for example `Xcel <mentoring@yourdomain.com>`.
+for example `Bizame <mentoring@bizame.me>`.
 
 ## 4. Vercel: create the project
 
@@ -107,7 +107,7 @@ Set these in **Settings → Environment Variables**:
 | `TURNSTILE_SECRET_KEY`         | Turnstile secret key              | Production   |
 | `VITE_TURNSTILE_SITE_KEY`      | Turnstile site key                | Production   |
 | `RESEND_API_KEY`               | Resend API key                    | Production   |
-| `MAIL_FROM`                    | `Xcel <mentoring@yourdomain.com>` | Production   |
+| `MAIL_FROM`                    | `Bizame <mentoring@bizame.me>`    | Production   |
 | `ENABLE_EXPERIMENTAL_COREPACK` | `1`                               | All          |
 
 Notes:

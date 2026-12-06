@@ -12,7 +12,7 @@ const envSchema = z.object({
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
   /** Resend API key. Without it, emails go to an in-memory outbox (development only). */
   RESEND_API_KEY: z.string().min(1).optional(),
-  /** Sender for mentor emails, e.g. "Xcel <mentors@yourdomain>" on a domain verified with Resend. */
+  /** Sender for mentor emails, e.g. "Bizame <mentoring@bizame.me>" on a domain verified with Resend. */
   MAIL_FROM: z.string().min(3).optional(),
 });
 

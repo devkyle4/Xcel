@@ -110,7 +110,7 @@ describe('buildMentorEmail', () => {
         'Phone:  +233 24 412 3456',
         'Email:  kofi@example.com',
         'Topic:  Scholarship guidance',
-        'Sent via Xcel',
+        'Sent via Bizame',
       ].join('\n'),
       replyTo: 'kofi@example.com',
     });

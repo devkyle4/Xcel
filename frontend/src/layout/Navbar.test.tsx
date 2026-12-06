@@ -8,7 +8,7 @@ describe('Navbar', () => {
     const nav = screen.getByRole('navigation', { name: 'Main' });
     const links = within(nav).getAllByRole('link');
     expect(links.map((l) => l.textContent)).toEqual([
-      'Xcel – home',
+      'Bizame – home',
       'Universities',
       'Scholarships',
       'Find a Mentor',

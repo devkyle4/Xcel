@@ -123,7 +123,7 @@ export function buildMentorEmail(request: SessionRequest): MentorEmail {
       `Phone:  ${formatGhanaPhone(request.phone)}`,
       `Email:  ${request.email ?? 'Not provided'}`,
       `Topic:  ${topic}`,
-      'Sent via Xcel',
+      'Sent via Bizame',
     ].join('\n'),
     replyTo: request.email,
   };
