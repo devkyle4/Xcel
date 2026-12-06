@@ -6,6 +6,14 @@ import { build } from 'esbuild';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
+// Without a real site key the frontend falls back to Cloudflare's test key, whose
+// tokens the production backend rejects. The rest of the site works, so warn only.
+if (process.env.VERCEL_ENV === 'production' && !process.env.VITE_TURNSTILE_SITE_KEY) {
+  console.warn(
+    'Warning: VITE_TURNSTILE_SITE_KEY is not set. Mentor requests will fail until it is added and the site is redeployed.',
+  );
+}
+
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = `${root}.vercel/output`;
 const funcDir = `${out}/functions/api.func`;
@@ -49,7 +57,7 @@ await writeFile(
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self' https://challenges.cloudflare.com",
-  "frame-src https://challenges.cloudflare.com",
+  'frame-src https://challenges.cloudflare.com',
   "connect-src 'self' https://challenges.cloudflare.com",
   "img-src 'self' https: data:",
   // Turnstile adds inline styles to its widget.

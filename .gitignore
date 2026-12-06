@@ -9,6 +9,7 @@ Claude.md
 # Environment files — never commit secrets
 .env
 .env.*
+.env.production
 .env.example
 
 

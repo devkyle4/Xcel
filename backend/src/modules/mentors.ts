@@ -71,7 +71,12 @@ async function recordRequest(db: Db, mentorId: string, sent: boolean) {
 
 export function mentorRoutes(
   db: () => Db,
-  deps: { mailer: () => Mailer; verifyCaptcha: () => CaptchaVerifier },
+  deps: {
+    mailer: () => Mailer;
+    verifyCaptcha: () => CaptchaVerifier;
+    /** False in production until Turnstile and Resend are configured. */
+    available: () => boolean;
+  },
 ) {
   return new Hono()
     .get('/', async (c) => {
@@ -149,6 +154,12 @@ export function mentorRoutes(
     .post('/:slug/request', async (c) => {
       // The request is emailed and then discarded: never stored, cached or logged.
       c.header('Cache-Control', 'no-store');
+      if (!deps.available()) {
+        return c.json(
+          { error: 'Mentor requests aren’t available right now. Please try again later.' },
+          503,
+        );
+      }
       const ip = clientIp(c.req.raw.headers);
       const limit = await hitRateLimit(
         db(),

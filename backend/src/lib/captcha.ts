@@ -21,5 +21,11 @@ export function turnstileVerifier(secret: string): CaptchaVerifier {
 }
 
 export function getCaptchaVerifier(): CaptchaVerifier {
-  return turnstileVerifier(getEnv().TURNSTILE_SECRET_KEY ?? TURNSTILE_TEST_SECRET);
+  const env = getEnv();
+  if (env.TURNSTILE_SECRET_KEY) return turnstileVerifier(env.TURNSTILE_SECRET_KEY);
+  // The test secret accepts every token, so it must never protect production.
+  if (env.NODE_ENV === 'production') {
+    throw new Error('TURNSTILE_SECRET_KEY is required in production');
+  }
+  return turnstileVerifier(TURNSTILE_TEST_SECRET);
 }

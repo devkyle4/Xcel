@@ -27,6 +27,23 @@ describe('unknown routes', () => {
   });
 });
 
+describe('mentor requests without Turnstile and Resend configured', () => {
+  it('answers 503 before touching the database or the request body', async () => {
+    const app = createApp({
+      mentorRequestsAvailable: () => false,
+      getDatabase: () => {
+        throw new Error('the database must not be used');
+      },
+    });
+    const res = await app.request('/api/mentors/ama-mensah/request', { method: 'POST' });
+    expect(res.status).toBe(503);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    expect(await res.json()).toEqual({
+      error: 'Mentor requests aren’t available right now. Please try again later.',
+    });
+  });
+});
+
 describe('error logging', () => {
   it('never logs SQL parameters from failed queries', () => {
     const cause = new Error('duplicate key value violates unique constraint');

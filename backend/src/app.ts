@@ -4,6 +4,7 @@ import { HTTPException } from 'hono/http-exception';
 import { secureHeaders } from 'hono/secure-headers';
 import { DrizzleQueryError } from 'drizzle-orm';
 import { type Database, getDatabase, pingDatabase as defaultPing } from './db/client';
+import { mentorRequestsAvailable } from './env';
 import { ConflictError, NotFoundError, pgErrorCode, ValidationError } from './lib/http';
 import { adminRoutes } from './modules/admin';
 import { type CaptchaVerifier, getCaptchaVerifier } from './lib/captcha';
@@ -22,6 +23,8 @@ export interface AppDeps {
   pingDatabase: () => Promise<boolean>;
   getMailer: () => Mailer;
   getCaptchaVerifier: () => CaptchaVerifier;
+  /** False in production until Turnstile and Resend are configured. */
+  mentorRequestsAvailable: () => boolean;
 }
 
 export function createApp(overrides: Partial<AppDeps> = {}) {
@@ -30,6 +33,7 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
     pingDatabase: defaultPing,
     getMailer,
     getCaptchaVerifier,
+    mentorRequestsAvailable: () => mentorRequestsAvailable(),
     ...overrides,
   };
   const db = () => deps.getDatabase().db;
@@ -46,7 +50,11 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
   app.route('/reports', reportRoutes(db));
   app.route(
     '/mentors',
-    mentorRoutes(db, { mailer: deps.getMailer, verifyCaptcha: deps.getCaptchaVerifier }),
+    mentorRoutes(db, {
+      mailer: deps.getMailer,
+      verifyCaptcha: deps.getCaptchaVerifier,
+      available: deps.mentorRequestsAvailable,
+    }),
   );
   app.route('/admin', adminRoutes(db));
 

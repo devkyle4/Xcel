@@ -51,10 +51,14 @@ let defaultMailer: Mailer | undefined;
 export function getMailer(): Mailer {
   if (!defaultMailer) {
     const env = getEnv();
-    defaultMailer =
-      env.RESEND_API_KEY && env.MAIL_FROM
-        ? resendMailer(env.RESEND_API_KEY, env.MAIL_FROM)
-        : memoryMailer();
+    if (env.RESEND_API_KEY && env.MAIL_FROM) {
+      defaultMailer = resendMailer(env.RESEND_API_KEY, env.MAIL_FROM);
+    } else if (env.NODE_ENV === 'production') {
+      // Never pretend to send in production: the student would think it was delivered.
+      throw new Error('RESEND_API_KEY and MAIL_FROM are required to send email in production');
+    } else {
+      defaultMailer = memoryMailer();
+    }
   }
   return defaultMailer;
 }
