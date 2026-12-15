@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { mentorPhotoUrl } from '../../lib/mentor-photos';
 
 const initials = (name: string) =>
   name
@@ -8,19 +9,25 @@ const initials = (name: string) =>
     .map((w) => w[0]!.toUpperCase())
     .join('');
 
-/** Mentor photo, or their initials. Decorative: the name is always shown next to it. */
+/**
+ * Mentor photo, or their initials until one is added. Decorative: the name is
+ * always shown next to it.
+ */
 export function MentorAvatar({
+  slug,
   src,
   name,
   size = 'md',
 }: {
+  slug: string;
   src: string | null;
   name: string;
   size?: 'md' | 'lg';
 }) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const photo = mentorPhotoUrl(slug, src);
   const box = size === 'lg' ? 'size-28 text-3xl' : 'size-16 text-xl';
-  if (!src || failed) {
+  if (!photo || failedSrc === photo) {
     return (
       <div
         aria-hidden="true"
@@ -32,9 +39,9 @@ export function MentorAvatar({
   }
   return (
     <img
-      src={src}
+      src={photo}
       alt=""
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(photo)}
       className={`${box} shrink-0 rounded-full object-cover`}
     />
   );

@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import { pageTitle } from '../config/brand';
 import { bundle, page, scholarshipSummaries } from '../test/fixtures';
 import { mockApi } from '../test/mock-api';
 import { renderRoute } from '../test/render';
@@ -101,8 +102,7 @@ describe('HomePage', () => {
   it('sets the page title', () => {
     mockApi({});
     renderRoute('/');
-    expect(document.title).toBe(
-      'Bizame – Find university programmes and scholarships that match your WASSCE results.',
-    );
+    expect(document.title).toBe(pageTitle());
+    expect(document.title).toMatch(/^Bizame – /);
   });
 });

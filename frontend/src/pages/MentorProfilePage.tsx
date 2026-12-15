@@ -33,7 +33,7 @@ export function MentorProfilePage() {
   return (
     <PageContainer title={m.fullName}>
       <div className="-mt-2 flex flex-wrap items-center gap-4">
-        <MentorAvatar src={m.photoUrl} name={m.fullName} size="lg" />
+        <MentorAvatar slug={m.slug} src={m.photoUrl} name={m.fullName} size="lg" />
         {m.headline && <p className="text-lg">{m.headline}</p>}
       </div>
 

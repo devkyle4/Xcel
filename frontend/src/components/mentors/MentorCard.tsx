@@ -15,12 +15,11 @@ import { TopicChips } from './TopicChips';
  */
 export function MentorCard({ mentor }: { mentor: MentorSummary }) {
   const [open, setOpen] = useState(false);
-  const firstName = mentor.fullName.split(/\s+/)[0];
 
   return (
     <article className="flex h-full flex-col gap-3 rounded-lg border border-blue-100 bg-white p-4">
       <div className="flex items-center gap-3">
-        <MentorAvatar src={mentor.photoUrl} name={mentor.fullName} />
+        <MentorAvatar slug={mentor.slug} src={mentor.photoUrl} name={mentor.fullName} />
         <div>
           <h3 className="text-lg font-semibold">
             <Link to={`/mentors/${mentor.slug}`}>{mentor.fullName}</Link>
@@ -30,8 +29,12 @@ export function MentorCard({ mentor }: { mentor: MentorSummary }) {
       </div>
       <TopicChips topics={mentor.topics} fields={mentor.fields} />
       <div className="mt-auto pt-2">
-        <Button variant="secondary" onClick={() => setOpen(true)}>
-          <Mail aria-hidden="true" className="size-5" /> Email {firstName}
+        <Button
+          variant="secondary"
+          aria-label={`Email ${mentor.fullName}`}
+          onClick={() => setOpen(true)}
+        >
+          <Mail aria-hidden="true" className="size-5" /> Email
         </Button>
       </div>
       {open && (

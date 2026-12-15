@@ -164,10 +164,10 @@ export function SessionRequestForm({
 
       <div>
         <label htmlFor={`${id}-email`} className="mb-1 block font-semibold">
-          Email address (optional)
+          Email address
         </label>
         <p id={`${id}-email-hint`} className="mb-1 text-sm">
-          If you add one, the mentor can reply to you by email.
+          The mentor can reply to you by email.
         </p>
         <input
           id={`${id}-email`}

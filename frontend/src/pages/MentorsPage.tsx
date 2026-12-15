@@ -26,7 +26,7 @@ export function MentorsPage() {
       intro="Ask a mentor for one-on-one guidance on choosing and applying for programmes. Send a request and the mentor will contact you to arrange a session."
     >
       <MentoringDisclaimer />
-      <SearchFilters
+      {/* <SearchFilters
         label="Search mentors"
         placeholder="Name, background or field"
         query={values.q}
@@ -42,7 +42,7 @@ export function MentorsPage() {
           onChange={(v) => set('topic', v)}
           options={MENTORING_TOPICS.map((t) => [t.code, t.label] as const)}
         />
-      </SearchFilters>
+      </SearchFilters> */}
 
       {list.isPending ? (
         <Loading label="Loading mentors…" />
@@ -50,7 +50,7 @@ export function MentorsPage() {
         <LoadError onRetry={() => void list.refetch()} />
       ) : (
         <>
-          <ResultCount page={page} pageSize={PAGE_SIZE} total={list.data.total} noun="mentors" />
+          {/* <ResultCount page={page} pageSize={PAGE_SIZE} total={list.data.total} noun="mentors" /> */}
           {list.data.items.length === 0 ? (
             <EmptyState onClear={active ? clear : undefined}>
               {active

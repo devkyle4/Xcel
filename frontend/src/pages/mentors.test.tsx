@@ -39,7 +39,7 @@ describe('MentorsPage', () => {
     renderRoute('/mentors');
     expect(await screen.findByRole('link', { name: 'Evans Kwasi' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Aaron Alan Cobbinah' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Email Aaron' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email Aaron Alan Cobbinah' })).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/@/);
   });
 
@@ -54,12 +54,13 @@ describe('MentorsPage', () => {
     });
     const user = userEvent.setup();
     renderRoute('/mentors');
-    await user.click(await screen.findByRole('button', { name: 'Email Evans' }));
+    await user.click(await screen.findByRole('button', { name: 'Email Evans Kwasi' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Email Evans Kwasi' });
     const box = within(dialog);
     await user.type(box.getByLabelText('Full name'), 'Ama Mensah');
     await user.type(box.getByLabelText('Phone number'), '024 412 3456');
+    await user.type(box.getByLabelText('Email address'), 'ama@example.com');
     await user.selectOptions(box.getByLabelText('Topic'), 'choosing_programme');
     expect((box.getByLabelText('Message') as HTMLTextAreaElement).value).toContain(
       'My name is Ama Mensah',
@@ -72,6 +73,7 @@ describe('MentorsPage', () => {
     expect(JSON.parse(String(init?.body))).toMatchObject({
       fullName: 'Ama Mensah',
       phone: '024 412 3456',
+      email: 'ama@example.com',
       topic: 'choosing_programme',
       captchaToken: 'test-token',
     });
@@ -90,7 +92,25 @@ describe('MentorsPage', () => {
     });
     const user = userEvent.setup();
     renderRoute('/mentors');
-    await user.click(await screen.findByRole('button', { name: 'Email Evans' }));
+    await user.click(await screen.findByRole('button', { name: 'Email Evans Kwasi' }));
+    const box = within(screen.getByRole('dialog'));
+    await user.type(box.getByLabelText('Full name'), 'Ama Mensah');
+    await user.type(box.getByLabelText('Phone number'), '0244123456');
+    await user.type(box.getByLabelText('Email address'), 'ama@example.com');
+    await user.selectOptions(box.getByLabelText('Topic'), 'choosing_programme');
+    await user.click(box.getByRole('checkbox'));
+    await user.click(box.getByRole('button', { name: /send/i }));
+
+    expect(await box.findByRole('alert')).toHaveTextContent('could not be sent');
+    expect(box.getByLabelText('Full name')).toHaveValue('Ama Mensah');
+    expect(box.getByLabelText('Email address')).toHaveValue('ama@example.com');
+  });
+
+  it('requires an email address', async () => {
+    const fetchMock = mockApi({ 'GET /api/mentors': page(mentors, 2) });
+    const user = userEvent.setup();
+    renderRoute('/mentors');
+    await user.click(await screen.findByRole('button', { name: 'Email Evans Kwasi' }));
     const box = within(screen.getByRole('dialog'));
     await user.type(box.getByLabelText('Full name'), 'Ama Mensah');
     await user.type(box.getByLabelText('Phone number'), '0244123456');
@@ -98,7 +118,8 @@ describe('MentorsPage', () => {
     await user.click(box.getByRole('checkbox'));
     await user.click(box.getByRole('button', { name: /send/i }));
 
-    expect(await box.findByRole('alert')).toHaveTextContent('could not be sent');
-    expect(box.getByLabelText('Full name')).toHaveValue('Ama Mensah');
+    expect((await box.findAllByText('Enter your email address')).length).toBeGreaterThan(0);
+    expect(box.getByLabelText('Email address')).toHaveAttribute('aria-invalid', 'true');
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/request'))).toBe(false);
   });
 });

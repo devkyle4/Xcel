@@ -527,7 +527,7 @@ function Mentors({ items }: { items: MentorSummary[] }) {
             <li key={m.slug} className={`${card} flex flex-col justify-between gap-5 p-6`}>
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
-                  <MentorAvatar src={m.photoUrl} name={m.fullName} />
+                  <MentorAvatar slug={m.slug} src={m.photoUrl} name={m.fullName} />
                   <div>
                     <h3 className="text-lg font-bold">{m.fullName}</h3>
                     {m.headline && (
