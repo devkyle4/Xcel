@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 /** Cloudflare's documented test site key (always passes) for local development. */
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+/** The standard widget is a fixed 300px wide; below that, use the 150px compact one. */
+const NORMAL_WIDGET_WIDTH = 300;
 
 interface TurnstileApi {
   render(element: HTMLElement, options: Record<string, unknown>): string;
@@ -52,8 +54,10 @@ export function Turnstile({
     loadScript()
       .then(() => {
         if (cancelled || !container.current || !window.turnstile) return;
+        const available = container.current.parentElement?.clientWidth ?? NORMAL_WIDGET_WIDTH;
         widgetId.current = window.turnstile.render(container.current, {
           sitekey: SITE_KEY,
+          size: available < NORMAL_WIDGET_WIDTH ? 'compact' : 'normal',
           callback: (token: string) => callback.current(token),
           'expired-callback': () => callback.current(null),
           'error-callback': () => callback.current(null),

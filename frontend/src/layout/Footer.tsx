@@ -15,7 +15,7 @@ export function Footer() {
           </p>
         </div>
         <nav aria-label="Footer">
-          <ul className="space-y-2">
+          <ul>
             {[
               { to: '/about', label: 'About' },
               { to: '/disclaimer', label: 'Disclaimer' },
@@ -24,7 +24,7 @@ export function Footer() {
               <li key={to}>
                 <Link
                   to={to}
-                  className="font-semibold text-white no-underline underline-offset-4 hover:underline"
+                  className="inline-flex min-h-10 items-center font-semibold text-white no-underline underline-offset-4 hover:underline"
                 >
                   {label}
                 </Link>

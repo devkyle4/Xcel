@@ -10,7 +10,8 @@ export function ScholarshipCard({ scholarship: s }: { scholarship: ScholarshipSu
   const deadline = deadlineText(s);
   return (
     <article className="flex h-full flex-col rounded-lg border border-blue-100 bg-white p-4">
-      <div className="flex items-start justify-between gap-3">
+      {/* Wraps on very narrow phones so the fixed-width logo and the badge never overflow. */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <ProviderLogo src={s.logoUrl} name={s.providerName} />
         <AvailabilityBadge availability={s.availability} />
       </div>
