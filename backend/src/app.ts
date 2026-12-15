@@ -17,6 +17,7 @@ import { reportRoutes } from './modules/reports';
 import { scholarshipRoutes } from './modules/scholarships';
 import { universityRoutes } from './modules/universities';
 import { healthRoutes } from './routes/health';
+import { FALLBACK_SHELL, seoRoutes } from './modules/seo';
 
 export interface AppDeps {
   getDatabase: () => Database;
@@ -25,6 +26,8 @@ export interface AppDeps {
   getCaptchaVerifier: () => CaptchaVerifier;
   /** False in production until Turnstile and Resend are configured. */
   mentorRequestsAvailable: () => boolean;
+  /** The built index.html that server-rendered pages are filled into. */
+  getShell: () => Promise<string>;
 }
 
 export function createApp(overrides: Partial<AppDeps> = {}) {
@@ -34,6 +37,7 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
     getMailer,
     getCaptchaVerifier,
     mentorRequestsAvailable: () => mentorRequestsAvailable(),
+    getShell: async () => FALLBACK_SHELL,
     ...overrides,
   };
   const db = () => deps.getDatabase().db;
@@ -57,6 +61,19 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
     }),
   );
   app.route('/admin', adminRoutes(db));
+  app.route(
+    '/seo',
+    seoRoutes({
+      shell: deps.getShell,
+      // Pages are built from the public API, so they only ever show published data.
+      get: async <T>(path: string) => {
+        const res = await app.request(path);
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`${path} returned ${res.status}`);
+        return (await res.json()) as T;
+      },
+    }),
+  );
 
   app.notFound((c) => c.json<ApiError>({ error: 'Not found' }, 404));
   app.onError((err, c) => {

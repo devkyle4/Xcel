@@ -3,7 +3,7 @@
 //   functions/api.func -> the whole backend bundled into one Node serverless function
 // Requests to /api/* are routed to that function; everything else falls back to the SPA.
 import { build } from 'esbuild';
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 // Without a real site key the frontend falls back to Cloudflare's test key, whose
@@ -22,6 +22,12 @@ await rm(out, { recursive: true, force: true });
 await mkdir(funcDir, { recursive: true });
 
 await cp(`${root}frontend/dist`, `${out}/static`, { recursive: true });
+// Public pages are served by the function, which fills the built index.html with each
+// page's title, description and content for search engines (backend/src/modules/seo).
+// The admin area gets the plain shell as app.html. index.html is removed from static/
+// so that "/" also reaches the function instead of the static file.
+await cp(`${out}/static/index.html`, `${funcDir}/shell.html`);
+await rename(`${out}/static/index.html`, `${out}/static/app.html`);
 
 await build({
   entryPoints: [`${root}backend/src/vercel.ts`],
@@ -93,13 +99,21 @@ await writeFile(
           continue: true,
         },
         { src: '^/api(?:/.*)?$', dest: '/api' },
+        // Generated from the database by the function.
+        { src: '^/(?:sitemap\\.xml|robots\\.txt)$', dest: '/api' },
         { handle: 'filesystem' },
-        // The app shell is always revalidated so a new deployment is picked up at once.
+        // The admin area is never indexed; its shell is always revalidated so a new
+        // deployment is picked up at once.
         {
-          src: '/.*',
-          dest: '/index.html',
-          headers: { 'Cache-Control': 'public, max-age=0, must-revalidate' },
+          src: '^/admin(?:/.*)?$',
+          dest: '/app.html',
+          headers: {
+            'Cache-Control': 'public, max-age=0, must-revalidate',
+            'X-Robots-Tag': 'noindex',
+          },
         },
+        // Every other path is a public page, rendered with its own tags by the function.
+        { src: '/.*', dest: '/api' },
       ],
     },
     null,

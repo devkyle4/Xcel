@@ -4,3 +4,5 @@ export * from './health';
 export * from './eligibility';
 export * from './api';
 export * from './publishing';
+export * from './brand';
+export * from './labels';
