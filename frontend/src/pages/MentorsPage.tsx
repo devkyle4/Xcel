@@ -1,6 +1,6 @@
-import { MENTORING_TOPICS } from '@xcel/shared';
-import { EmptyState, Pagination, ResultCount } from '../components/browse/Pagination';
-import { FilterSelect, SearchFilters } from '../components/browse/SearchFilters';
+// Search filters and the result count are hidden for now; restoring them needs
+// MENTORING_TOPICS, ResultCount, FilterSelect, SearchFilters and `set` again.
+import { EmptyState, Pagination } from '../components/browse/Pagination';
 import { MentoringDisclaimer } from '../components/Disclaimer';
 import { LoadError, Loading } from '../components/LoadState';
 import { MentorCard } from '../components/mentors/MentorCard';
@@ -12,7 +12,7 @@ const PAGE_SIZE = 20;
 const KEYS = ['q', 'topic'] as const;
 
 export function MentorsPage() {
-  const { values, page, set, setPage, clear, active } = useUrlFilters(KEYS);
+  const { values, page, setPage, clear, active } = useUrlFilters(KEYS);
   const list = useMentorList({
     q: values.q || undefined,
     topic: values.topic || undefined,

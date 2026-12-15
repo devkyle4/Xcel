@@ -34,7 +34,7 @@ describe('defaultSessionMessage', () => {
   it('fills in the mentor, student and topic', () => {
     expect(defaultSessionMessage('Ama Mensah', 'Kofi Boateng', 'choosing_programme')).toBe(
       [
-        'Hello Ama Mensah,',
+        'Hello Mr. Ama Mensah,',
         '',
         'My name is Kofi Boateng. I recently completed SHS and I would like to book a mentoring session with you on choosing a university programme.',
         '',
@@ -57,18 +57,25 @@ describe('sessionRequestSchema', () => {
   const valid = {
     fullName: 'Kofi Boateng',
     phone: '024 412 3456',
-    email: '',
+    email: ' kofi@example.com ',
     topic: 'scholarship_guidance',
     message: 'Hello',
     disclaimerAccepted: true,
     captchaToken: 'token',
   };
 
-  it('normalises the phone and treats a blank email as not provided', () => {
+  it('normalises the phone and trims the email', () => {
     expect(sessionRequestSchema.parse(valid)).toMatchObject({
       phone: '+233244123456',
-      email: null,
+      email: 'kofi@example.com',
     });
+  });
+
+  it('requires an email', () => {
+    expect(sessionRequestSchema.safeParse({ ...valid, email: '' }).success).toBe(false);
+    expect(sessionRequestSchema.safeParse({ ...valid, email: '   ' }).success).toBe(false);
+    const { email: _email, ...withoutEmail } = valid;
+    expect(sessionRequestSchema.safeParse(withoutEmail).success).toBe(false);
   });
 
   it.each([
@@ -114,11 +121,5 @@ describe('buildMentorEmail', () => {
       ].join('\n'),
       replyTo: 'kofi@example.com',
     });
-  });
-
-  it('says "Not provided" without an email', () => {
-    const email = buildMentorEmail({ ...request, email: null });
-    expect(email.text).toContain('Email:  Not provided');
-    expect(email.replyTo).toBeNull();
   });
 });

@@ -84,7 +84,7 @@ Note the **site key** (public) and the **secret key**.
 
 **Resend:** add and verify your sending domain (DNS records), then create an API
 key with "Sending access". The sender address must be on the verified domain,
-for example `Bizame <mentoring@bizame.me>`.
+for example `Bizame <mentoring@contact.bizame.me>`.
 
 ## 4. Vercel: create the project
 
@@ -100,15 +100,15 @@ for example `Bizame <mentoring@bizame.me>`.
 
 Set these in **Settings → Environment Variables**:
 
-| Name                           | Value                             | Environments |
-| ------------------------------ | --------------------------------- | ------------ |
-| `DATABASE_URL`                 | Neon **pooled** connection string | Production   |
-| `APP_SECRET`                   | `openssl rand -base64 48`         | Production   |
-| `TURNSTILE_SECRET_KEY`         | Turnstile secret key              | Production   |
-| `VITE_TURNSTILE_SITE_KEY`      | Turnstile site key                | Production   |
-| `RESEND_API_KEY`               | Resend API key                    | Production   |
-| `MAIL_FROM`                    | `Bizame <mentoring@bizame.me>`    | Production   |
-| `ENABLE_EXPERIMENTAL_COREPACK` | `1`                               | All          |
+| Name                           | Value                                  | Environments |
+| ------------------------------ | -------------------------------------- | ------------ |
+| `DATABASE_URL`                 | Neon **pooled** connection string      | Production   |
+| `APP_SECRET`                   | `openssl rand -base64 48`              | Production   |
+| `TURNSTILE_SECRET_KEY`         | Turnstile secret key                   | Production   |
+| `VITE_TURNSTILE_SITE_KEY`      | Turnstile site key                     | Production   |
+| `RESEND_API_KEY`               | Resend API key                         | Production   |
+| `MAIL_FROM`                    | `Bizame <mentoring@contact.bizame.me>` | Production   |
+| `ENABLE_EXPERIMENTAL_COREPACK` | `1`                                    | All          |
 
 Notes:
 

@@ -91,7 +91,7 @@ mentor's profile; the backend emails it to the mentor and stores nothing.
 |---|---|---|
 | Full name | Yes | 2–100 chars |
 | Phone | Yes | Valid Ghana mobile: `0XX XXX XXXX` or `+233 XX XXX XXXX`; normalise to +233 |
-| Email | No | Valid format; used as reply-to |
+| Email | Yes | Valid format; used as reply-to (required since 2026-12-15) |
 | Topic | Yes | Dropdown of mentoring topics (SRS 21.2) |
 | Message | Yes | Pre-filled default, editable, 1–1,000 chars |
 | Disclaimer checkbox | Yes | Mentoring is guidance only |
@@ -124,7 +124,7 @@ Topic:  [topic]
 Sent via Bizame
 ```
 
-- Reply-to = student email when provided.
+- Reply-to = student email (always present).
 - Send server-side only, never via `mailto:`.
 - Protect `POST /api/mentors/{id}/request` with a CAPTCHA (e.g. Cloudflare
   Turnstile) and rate limiting (~5 per hour per IP).

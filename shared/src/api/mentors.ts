@@ -55,7 +55,7 @@ export function defaultSessionMessage(
   const name = studentName.trim() || '[your name]';
   const about = topic ? inSentence(topicLabel(topic)) : '[topic]';
   return [
-    `Hello ${mentorName},`,
+    `Hello Mr. ${mentorName},`,
     '',
     `My name is ${name}. I recently completed SHS and I would like to book a mentoring session with you on ${about}.`,
     '',
@@ -83,9 +83,10 @@ export const sessionRequestSchema = z
         return normalised;
       }),
     email: z
-      .union([z.literal(''), z.email('Enter a valid email address, or leave it blank').max(254)])
-      .optional()
-      .transform((v) => v || null),
+      .string()
+      .trim()
+      .min(1, 'Enter your email address')
+      .pipe(z.email('Enter a valid email address, e.g. kofi@gmail.com').max(254)),
     topic: z.enum(TOPIC_CODES, { message: 'Choose a topic' }),
     message: z.string().trim().min(1, 'Write a message').max(MESSAGE_MAX_LENGTH),
     disclaimerAccepted: z.literal(true, {
@@ -107,7 +108,7 @@ export interface SessionRequestResponse {
 export interface MentorEmail {
   subject: string;
   text: string;
-  replyTo: string | null;
+  replyTo: string;
 }
 
 /** The email sent to the mentor (CLAUDE.md "Email to mentor"). */
@@ -121,7 +122,7 @@ export function buildMentorEmail(request: SessionRequest): MentorEmail {
       '──────────────',
       `Name:   ${request.fullName}`,
       `Phone:  ${formatGhanaPhone(request.phone)}`,
-      `Email:  ${request.email ?? 'Not provided'}`,
+      `Email:  ${request.email}`,
       `Topic:  ${topic}`,
       'Sent via Bizame',
     ].join('\n'),
